@@ -1,27 +1,6 @@
 <div style="margin-bottom: 0.5em;"></div>
-<!-- {{< alert "circle-info" >}}
-Actively searching for <b>off-cycle</b> and <b>SU25</b> opportunities
-{{< /alert >}} -->
 
 Hi, I've graduated from <span class="pop-emoji pulse-egg" data-pulse="grey" data-emoji="🐌" style="cursor:pointer; font-weight:bold;">UCSC</span> + <span class="pop-emoji pulse-egg" data-pulse="grey" data-emoji="🐻" style="cursor:pointer; font-weight:bold;">UCLA</span>, and now work at **Capital One**
-
-<!--<a class="pop-link not-prose pulse-egg" data-pulse="grey" href="https://www.youtube.com/watch?v=DGAodDcLqWU&amp;t=64s" target="_blank" rel="noopener noreferrer">Capital One</a>-->
-
-<style>
-.pop-link,
-.pop-link:hover,
-.pop-link:focus,
-.pop-link:visited {
-  color: inherit !important;
-  font-weight: bold;
-  cursor: pointer;
-  text-decoration: none !important;
-  background: none !important;
-  background-color: transparent !important;
-  border-radius: 0;
-  outline: none;
-}
-</style>
 
 <script>
 (function() {
@@ -356,15 +335,7 @@ Hi, I've graduated from <span class="pop-emoji pulse-egg" data-pulse="grey" data
 })();
 </script>
 
-<!--{{< button href="https://cal.com/hdadhich01/chat">}}
-Let's Chat!
-{{< /button >}}-->
 &nbsp;
 {{< button href="/resume/latest.pdf" target="_self" >}}
 Resume
 {{< /button >}}
-
-<!-- 100% privacy-first analytics -->
-<script async defer src="https://api.harshdadhich.com/latest.js"></script>
-
-<noscript><img src="https://custom.domain.com/noscript.gif" alt="" referrerpolicy="no-referrer-when-downgrade" /></noscript>

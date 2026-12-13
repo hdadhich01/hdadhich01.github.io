@@ -1,3 +1,5 @@
+{{/* The site's own RSS is off (posts live on Substack), so point feed readers there */}}
+<link rel="alternate" type="application/rss+xml" title="Harsh Dadhich on Substack" href="https://hdadhich01.substack.com/feed" />
 <style>
 nav a[href*="/blog"] {
   position: relative;
@@ -20,10 +22,14 @@ nav a[href*="/blog"]::after {
 </style>
 <script data-cfasync="false">
 // Robust appearance switcher — uses event delegation so it works
-// even if Cloudflare Rocket Loader delays or blocks the theme's JS
+// even if Cloudflare Rocket Loader delays or blocks the theme's JS.
+// It listens in the capture phase and stops the click there, so when the
+// theme's own handler on the button does load (local builds, Rocket Loader
+// off) the two don't both toggle and cancel each other out.
 document.addEventListener("click", function(e) {
   var btn = e.target.closest("[id^='appearance-switcher']");
   if (!btn) return;
+  e.stopPropagation();
   document.documentElement.classList.toggle("dark");
   var meta = document.querySelector("meta[name=theme-color]");
   if (meta) {
@@ -33,5 +39,5 @@ document.addEventListener("click", function(e) {
     meta.setAttribute("content", document.documentElement.classList.contains("dark") ? get("--color-neutral-800") : get("--color-neutral"));
   }
   localStorage.setItem("appearance", document.documentElement.classList.contains("dark") ? "dark" : "light");
-});
+}, true);
 </script>

@@ -32,6 +32,7 @@
 
 [[main]]
   name = "🎬"
+  title = "Letterboxd"
   url = "https://letterboxd.com/hdadhich01"
   weight = 50
   [main.params]
@@ -39,6 +40,7 @@
 
 [[main]]
   name = "📸"
+  title = "Unsplash"
   url = "https://unsplash.com/@hdadhich01"
   weight = 60
   [main.params]

@@ -1,6 +1,6 @@
-languageCode = "en"
-languageName = "English"
-languageDirection = "ltr"
+locale = "en"
+label = "English"
+direction = "ltr"
 weight = 1
 
 title = "Harsh Dadhich"
@@ -10,7 +10,7 @@ title = "Harsh Dadhich"
   dateFormat = "Jan 2, 2006"
 
   # mainSections = ["section1", "section2"]
-  # description = "My awesome website"
+  description = "Personal site of Harsh Dadhich: the tools I use, a blog, and a bit about me"
 
 [params.author]
   name = "Harsh Dadhich"

@@ -22,13 +22,12 @@ fingerprintAlgorithm = "sha256"
   # logo = "img/logo.jpg"
   # logoDark = "img/dark-logo.jpg"
   showTitle = false
-  blogBadge = "2"
 
 [footer]
   showCopyright = true
   showThemeAttribution = false
   showAppearanceSwitcher = true
-  showScrollToTop = true
+  showScrollToTop = false
 
 [homepage]
   layout = "profile" # valid options: page, profile, custom

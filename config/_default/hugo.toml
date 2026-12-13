@@ -9,11 +9,15 @@ defaultContentLanguage = "en"
 enableRobotsTXT = true
 summaryLength = 0
 
+# No tags or categories are used, and the posts live on Substack, so skip the
+# empty taxonomy pages and the RSS feeds Hugo would otherwise publish.
+disableKinds = ["taxonomy", "term", "rss"]
+
 [pagination]
   pagerSize = 10
 
 [outputs]
-  home = ["HTML", "RSS", "JSON"]
+  home = ["HTML", "JSON"]
 
 [privacy]
   [privacy.vimeo]

@@ -1,5 +1,6 @@
 ---
 title: "Blog"
+description: "Write-ups on dev setups and tooling, published on Substack"
 ---
 
 Slowly bringing back to life
