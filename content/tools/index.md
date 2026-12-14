@@ -518,4 +518,4 @@ Once:
 - [Swish](https://highlyopinionated.co/swish) ($10/life; email for student promo)
 - [CleanShot X](https://cleanshot.com) ($20/life; use edu email)
 
-[Tower](https://www.git-tower.com) free through [GitHub Student](https://education.github.com/pack)
+[Tower](https://www.git-tower.com) free w/ [GitHub Student](https://education.github.com/pack)
