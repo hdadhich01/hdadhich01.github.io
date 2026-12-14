@@ -7,57 +7,70 @@ description: "Some apps for daily drivers, others for occasional utility"
 Some daily drivers, others for occasional utility
 
 <style>
-/* setup photo: 2025 / 2026 toggle, plus a front / side sub-toggle for 2026 */
+/* setup photo: 2025 / 2026 toggle, a front / side sub-toggle for 2026, and
+   click-to-enlarge. State (data-year / data-view) lives on .setup-frame, since
+   the frame is lifted into a <dialog> while enlarged; the figure mirrors it for
+   the caption. */
 .setup { width: 50%; margin: 2rem 0; }
 @media (max-width: 640px) { .setup { width: 100%; } }
+/* the slot keeps the photo's place on the page while the frame is enlarged */
+.setup-slot {
+  aspect-ratio: 4 / 3;
+  border-radius: 8px;
+  background: rgb(var(--color-neutral-200));
+}
+.dark .setup-slot { background: rgb(var(--color-neutral-800)); }
 .setup-frame {
   position: relative;
   display: grid;
+  width: 100%;
+  height: 100%;
   border-radius: 8px;
   overflow: hidden;
-  cursor: pointer;
-  background: rgb(var(--color-neutral-200));
+  cursor: zoom-in;
+  transform-origin: 0 0;
   -webkit-tap-highlight-color: transparent;
 }
-.dark .setup-frame { background: rgb(var(--color-neutral-800)); }
 .setup-frame img {
   grid-area: 1 / 1;
   width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
   margin: 0 !important;
   border-radius: 0;
   opacity: 0;
   transform: scale(1.02);
   transition: opacity 450ms ease, transform 700ms cubic-bezier(.2, .7, .2, 1);
 }
-.setup[data-year="2025"] img[data-shot="2025"],
-.setup[data-year="2026"][data-view="front"] img[data-shot="2026-front"],
-.setup[data-year="2026"][data-view="side"] img[data-shot="2026-side"] {
+.setup-frame[data-year="2025"] img[data-shot="2025"],
+.setup-frame[data-year="2026"][data-view="front"] img[data-shot="2026-front"],
+.setup-frame[data-year="2026"][data-view="side"] img[data-shot="2026-side"] {
   opacity: 1;
   transform: scale(1);
 }
 /* frosted segmented controls floating over the photo */
-.setup-toggle {
+.setup-toggle,
+.setup-zoom {
   position: absolute;
+  background: rgba(15, 23, 42, 0.42);
+  -webkit-backdrop-filter: blur(12px) saturate(1.4);
+  backdrop-filter: blur(12px) saturate(1.4);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 4px 16px rgba(0, 0, 0, 0.18);
+  border-radius: 999px;
+}
+.setup-toggle {
   left: 50%;
   transform: translateX(-50%);
   display: grid;
   grid-template-columns: 1fr 1fr;
   padding: 3px;
-  border-radius: 999px;
-  background: rgba(15, 23, 42, 0.42);
-  -webkit-backdrop-filter: blur(12px) saturate(1.4);
-  backdrop-filter: blur(12px) saturate(1.4);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 4px 16px rgba(0, 0, 0, 0.18);
   cursor: default;
 }
 /* year sits at the bottom; front / side sits up top on the blank wall so it
    never covers the desk */
 .setup-toggle--year { bottom: 0.75rem; }
 .setup-toggle--view { top: 0.75rem; }
-@media (max-width: 640px) {
-  .setup-toggle--year { bottom: 0.5rem; }
-  .setup-toggle--view { top: 0.5rem; }
-}
 .setup-thumb {
   position: absolute;
   top: 3px;
@@ -69,8 +82,8 @@ Some daily drivers, others for occasional utility
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
   transition: transform 320ms cubic-bezier(.3, .7, .2, 1);
 }
-.setup[data-year="2026"] .setup-toggle--year .setup-thumb,
-.setup[data-view="side"] .setup-toggle--view .setup-thumb { transform: translateX(100%); }
+.setup-frame[data-year="2026"] .setup-toggle--year .setup-thumb,
+.setup-frame[data-view="side"] .setup-toggle--view .setup-thumb { transform: translateX(100%); }
 .setup-toggle button {
   position: relative;
   z-index: 1;
@@ -81,6 +94,7 @@ Some daily drivers, others for occasional utility
   font: inherit;
   font-size: 0.75rem;
   font-weight: 600;
+  line-height: 1.5;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.01em;
   color: rgba(255, 255, 255, 0.85);
@@ -88,17 +102,85 @@ Some daily drivers, others for occasional utility
   transition: color 320ms ease;
 }
 .setup-toggle button[aria-pressed="true"] { color: rgb(var(--color-neutral-900)); }
-.setup-toggle button:focus-visible { outline: 2px solid rgb(var(--color-primary-400)); outline-offset: 2px; }
+.setup-toggle button:focus-visible,
+.setup-zoom:focus-visible { outline: 2px solid rgb(var(--color-primary-400)); outline-offset: 2px; }
 /* the sub-toggle is a size down and only exists while 2026 is showing */
 .setup-toggle--view {
   transition: opacity 260ms ease, transform 320ms cubic-bezier(.3, .7, .2, 1), visibility 0s;
 }
 .setup-toggle--view button { padding: 0.2em 0.85em; font-size: 0.68rem; }
-.setup[data-year="2025"] .setup-toggle--view {
+.setup-frame[data-year="2025"] .setup-toggle--view {
   opacity: 0;
   visibility: hidden;
   transform: translateX(-50%) translateY(-0.5rem) scale(0.92);
   transition: opacity 200ms ease, transform 260ms ease, visibility 0s linear 260ms;
+}
+/* corner button: enlarge, or close while enlarged. Clicking the photo does the
+   same; this is the visible hint and the keyboard route. */
+.setup-zoom {
+  top: 0.75rem;
+  right: 0.75rem;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 0;
+  color: rgba(255, 255, 255, 0.9);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+.setup-frame:hover .setup-zoom,
+.setup-zoom:focus-visible,
+.setup-lightbox .setup-zoom { opacity: 1; }
+@media (hover: none) { .setup-zoom { opacity: 1; } }
+.setup-zoom svg { width: 0.85rem; height: 0.85rem; }
+.setup-zoom .setup-zoom-min,
+.setup-lightbox .setup-zoom .setup-zoom-max { display: none; }
+.setup-lightbox .setup-zoom .setup-zoom-min { display: inline; }
+@media (max-width: 640px) {
+  .setup-toggle--year { bottom: 0.5rem; }
+  .setup-toggle--view, .setup-zoom { top: 0.5rem; }
+  .setup-zoom { right: 0.5rem; }
+}
+/* enlarged: the frame sits centred in a full-screen <dialog> */
+.setup-lightbox {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  overflow: hidden;
+  background: rgba(2, 6, 23, 0);
+  transition: background-color 320ms ease;
+  cursor: zoom-out;
+}
+.setup-lightbox[open] { display: grid; place-items: center; }
+.setup-lightbox.is-open { background: rgba(2, 6, 23, 0.9); }
+.setup-lightbox::backdrop { background: transparent; }
+.setup-lightbox .setup-frame {
+  width: min(94vw, calc((100vh - 3rem) * 4 / 3));
+  width: min(94vw, calc((100dvh - 3rem) * 4 / 3));
+  height: auto;
+  aspect-ratio: 4 / 3;
+  cursor: zoom-out;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+}
+@media (min-width: 641px) {
+  .setup-lightbox .setup-frame { border-radius: 12px; }
+  .setup-lightbox .setup-toggle--year { bottom: 1.25rem; }
+  .setup-lightbox .setup-toggle--view,
+  .setup-lightbox .setup-zoom { top: 1.25rem; }
+  .setup-lightbox .setup-zoom { right: 1.25rem; width: 2rem; height: 2rem; }
+  .setup-lightbox .setup-toggle button { font-size: 0.85rem; }
+  .setup-lightbox .setup-toggle--view button { font-size: 0.78rem; }
 }
 .setup figcaption {
   display: grid;
@@ -116,7 +198,7 @@ Some daily drivers, others for occasional utility
 .setup[data-year="2025"] figcaption [data-year="2025"],
 .setup[data-year="2026"] figcaption [data-year="2026"] { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
-  .setup *, .setup-frame img { transition: none !important; }
+  .setup *, .setup-frame, .setup-frame *, .setup-lightbox { transition: none !important; }
   .setup-frame img { transform: none !important; }
   .setup-toggle--view { transform: translateX(-50%) !important; }
 }
@@ -189,19 +271,27 @@ Some daily drivers, others for occasional utility
 </style>
 
 <figure class="setup" data-year="2026" data-view="front">
-  <div class="setup-frame">
-    <img data-shot="2025" src="setup-2025.jpeg" width="1200" height="900" decoding="async" aria-hidden="true" alt="Desk setup in 2025: white standing desk beside a window at night, ultrawide monitor with a light bar, Mac mini, and a wood-trim keyboard">
-    <img data-shot="2026-front" src="setup-2026-front.jpeg" width="1200" height="900" decoding="async" alt="Desk setup in 2026, from the front: curved ultrawide monitor with a light bar and webcam, warm bias lighting, soundbar, wood-trim keyboard on a felt mat, and a vertical laptop stand">
-    <img data-shot="2026-side" src="setup-2026-side.jpeg" width="1200" height="900" decoding="async" aria-hidden="true" alt="Desk setup in 2026, from the side: the same desk at an angle, showing the walnut standing desk top and black frame">
-    <div class="setup-toggle setup-toggle--view" role="group" aria-label="2026 angle">
-      <span class="setup-thumb" aria-hidden="true"></span>
-      <button type="button" data-view="front" aria-pressed="true">front</button>
-      <button type="button" data-view="side" aria-pressed="false">side</button>
-    </div>
-    <div class="setup-toggle setup-toggle--year" role="group" aria-label="Setup year">
-      <span class="setup-thumb" aria-hidden="true"></span>
-      <button type="button" data-year="2025" aria-pressed="false">2025</button>
-      <button type="button" data-year="2026" aria-pressed="true">2026</button>
+  <div class="setup-slot">
+    <div class="setup-frame" data-year="2026" data-view="front">
+      <img data-shot="2025" src="setup-2025.jpeg" srcset="setup-2025.jpeg 1200w, setup-2025-2x.jpeg 2400w" sizes="(max-width: 640px) 100vw, 520px" width="1200" height="900" decoding="async" aria-hidden="true" alt="Desk setup in 2025: white standing desk beside a window at night, ultrawide monitor with a light bar, Mac mini, and a wood-trim keyboard">
+      <img data-shot="2026-front" src="setup-2026-front.jpeg" srcset="setup-2026-front.jpeg 1200w, setup-2026-front-2x.jpeg 2400w" sizes="(max-width: 640px) 100vw, 520px" width="1200" height="900" decoding="async" alt="Desk setup in 2026, from the front: curved ultrawide monitor with a light bar and webcam, warm bias lighting, soundbar, wood-trim keyboard on a felt mat, and a vertical laptop stand">
+      <img data-shot="2026-side" src="setup-2026-side.jpeg" srcset="setup-2026-side.jpeg 1200w, setup-2026-side-2x.jpeg 2400w" sizes="(max-width: 640px) 100vw, 520px" width="1200" height="900" decoding="async" aria-hidden="true" alt="Desk setup in 2026, from the side: the same desk at an angle, showing the walnut standing desk top and black frame">
+      <div class="setup-toggle setup-toggle--view" role="group" aria-label="2026 angle">
+        <span class="setup-thumb" aria-hidden="true"></span>
+        <button type="button" data-view="front" aria-pressed="true">front</button>
+        <button type="button" data-view="side" aria-pressed="false">side</button>
+      </div>
+      <div class="setup-toggle setup-toggle--year" role="group" aria-label="Setup year">
+        <span class="setup-thumb" aria-hidden="true"></span>
+        <button type="button" data-year="2025" aria-pressed="false">2025</button>
+        <button type="button" data-year="2026" aria-pressed="true">2026</button>
+      </div>
+      <button type="button" class="setup-zoom" aria-label="Enlarge photo" title="Enlarge">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path class="setup-zoom-max" d="M9.75 2.5h3.75v3.75M13.5 2.5 9.25 6.75M6.25 13.5H2.5V9.75M2.5 13.5l4.25-4.25"/>
+          <path class="setup-zoom-min" d="M13.25 6.5H9.5V2.75M9.5 6.5l4-4M2.75 9.5H6.5v3.75M6.5 9.5l-4 4"/>
+        </svg>
+      </button>
     </div>
   </div>
   <figcaption>
@@ -214,36 +304,129 @@ Some daily drivers, others for occasional utility
 (function () {
   var fig = document.querySelector(".setup");
   if (!fig) return;
-  function render() {
-    var year = fig.getAttribute("data-year");
-    var view = fig.getAttribute("data-view");
-    var shot = year === "2026" ? "2026-" + view : year;
-    fig.querySelectorAll("img[data-shot]").forEach(function (img) {
-      if (img.getAttribute("data-shot") === shot) img.removeAttribute("aria-hidden");
-      else img.setAttribute("aria-hidden", "true");
+  var slot = fig.querySelector(".setup-slot");
+  var frame = fig.querySelector(".setup-frame");
+  var zoomBtn = frame.querySelector(".setup-zoom");
+  var SHOTS = [["2025", null], ["2026", "front"], ["2026", "side"]];
+  var box = null;          // the <dialog>, made the first time the photo is enlarged
+  var zoomed = false;
+  var closing = false;
+  var returnFocus = false; // put focus back on the corner button after closing
+  function show(year, view) {
+    [fig, frame].forEach(function (el) {
+      if (year) el.setAttribute("data-year", year);
+      if (view) el.setAttribute("data-view", view);
     });
-    fig.querySelectorAll(".setup-toggle button").forEach(function (b) {
+    year = frame.getAttribute("data-year");
+    view = frame.getAttribute("data-view");
+    var shot = year === "2026" ? "2026-" + view : year;
+    frame.querySelectorAll("img[data-shot]").forEach(function (img) {
+      var on = img.getAttribute("data-shot") === shot;
+      if (on) img.removeAttribute("aria-hidden");
+      else img.setAttribute("aria-hidden", "true");
+      // enlarged, the shot on screen may need the 2400px file; the browser picks
+      if (on && zoomed) img.sizes = "100vw";
+    });
+    frame.querySelectorAll(".setup-toggle button").forEach(function (b) {
       var on = b.hasAttribute("data-year") ? b.getAttribute("data-year") === year : b.getAttribute("data-view") === view;
       b.setAttribute("aria-pressed", on ? "true" : "false");
     });
-  }
-  fig.querySelector(".setup-frame").addEventListener("click", function (e) {
-    var btn = e.target.closest(".setup-toggle button");
-    if (btn) {
-      if (btn.hasAttribute("data-year")) fig.setAttribute("data-year", btn.getAttribute("data-year"));
-      else fig.setAttribute("data-view", btn.getAttribute("data-view"));
-    } else if (e.target.closest(".setup-toggle")) {
-      return;
-    } else if (fig.getAttribute("data-year") === "2025") {
-      // clicking the photo itself steps through: front -> side -> 2025 -> front
-      fig.setAttribute("data-year", "2026");
-      fig.setAttribute("data-view", "front");
-    } else if (fig.getAttribute("data-view") === "front") {
-      fig.setAttribute("data-view", "side");
-    } else {
-      fig.setAttribute("data-year", "2025");
+    // 2025 hides front / side: don't leave keyboard focus on a hidden button
+    var active = document.activeElement;
+    if (year === "2025" && active && active.closest && active.closest(".setup-toggle--view")) {
+      (zoomed ? box : frame.querySelector('button[data-year="2025"]')).focus({ preventScroll: true });
     }
-    render();
+  }
+  function step(dir) {
+    var i = frame.getAttribute("data-year") === "2025" ? 0 : frame.getAttribute("data-view") === "front" ? 1 : 2;
+    var next = SHOTS[(i + dir + SHOTS.length) % SHOTS.length];
+    show(next[0], next[1]);
+  }
+  // Slide the frame between two on-screen boxes. It is laid out at `to` when
+  // growing and at `from` when shrinking; the transform covers the difference.
+  function fly(from, to, growing, done) {
+    var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (still || !frame.animate) return done && done();
+    var at = growing ? to : from;
+    var other = growing ? from : to;
+    var t = "translate(" + (other.left - at.left) + "px," + (other.top - at.top) + "px) scale(" + (other.width / at.width) + "," + (other.height / at.height) + ")";
+    var anim = frame.animate(growing ? [{ transform: t }, { transform: "none" }] : [{ transform: "none" }, { transform: t }], { duration: 340, easing: "cubic-bezier(.2, .8, .2, 1)", fill: growing ? "none" : "forwards" });
+    if (done) anim.onfinish = done;
+  }
+  function lockScroll(on) {
+    var root = document.documentElement;
+    var gap = window.innerWidth - root.clientWidth;
+    root.style.overflow = on ? "hidden" : "";
+    root.style.paddingRight = on && gap > 0 ? gap + "px" : "";
+  }
+  function label() {
+    zoomBtn.setAttribute("aria-label", zoomed ? "Close enlarged photo" : "Enlarge photo");
+    zoomBtn.setAttribute("title", zoomed ? "Close (Esc)" : "Enlarge");
+  }
+  function makeBox() {
+    var d = document.createElement("dialog");
+    d.className = "setup-lightbox";
+    d.setAttribute("aria-label", "Desk setup photo, enlarged");
+    d.tabIndex = -1;
+    // Escape arrives as "cancel": run the animated close instead of an abrupt one
+    d.addEventListener("cancel", function (e) { e.preventDefault(); close(); });
+    // if the browser closes the dialog on its own, still put everything back
+    d.addEventListener("close", settle);
+    d.addEventListener("click", function (e) { if (e.target === d) close(); });
+    document.body.appendChild(d);
+    return d;
+  }
+  // while enlarged, the arrow keys step through the three shots
+  document.addEventListener("keydown", function (e) {
+    if (!zoomed || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === "ArrowRight") step(1);
+    else if (e.key === "ArrowLeft") step(-1);
+  });
+  function open() {
+    if (zoomed) return;
+    if (!box) box = makeBox();
+    if (!box.showModal) return;
+    var from = frame.getBoundingClientRect();
+    lockScroll(true);
+    box.showModal();
+    box.appendChild(frame);
+    zoomed = true;
+    label();
+    show();
+    var to = frame.getBoundingClientRect();
+    box.classList.add("is-open");
+    fly(from, to, true);
+    if (returnFocus) zoomBtn.focus({ preventScroll: true });
+  }
+  function close() {
+    if (!zoomed || closing) return;
+    closing = true;
+    box.classList.remove("is-open");
+    fly(frame.getBoundingClientRect(), slot.getBoundingClientRect(), false, settle);
+  }
+  function settle() {
+    if (!zoomed) return;
+    zoomed = false;
+    closing = false;
+    if (frame.getAnimations) frame.getAnimations().forEach(function (a) { a.cancel(); });
+    slot.appendChild(frame);
+    box.classList.remove("is-open");
+    if (box.open) box.close();
+    lockScroll(false);
+    label();
+    if (returnFocus) zoomBtn.focus({ preventScroll: true });
+  }
+  frame.addEventListener("click", function (e) {
+    var btn = e.target.closest("button");
+    if (btn && btn !== zoomBtn) {
+      show(btn.getAttribute("data-year"), btn.getAttribute("data-view"));
+    } else if (btn || !e.target.closest(".setup-toggle")) {
+      // the corner button, or the photo itself: enlarge, or close if enlarged.
+      // detail is 0 when a button is pressed from the keyboard
+      returnFocus = !!btn && e.detail === 0;
+      if (zoomed) close();
+      else open();
+    }
   });
 })();
 </script>
