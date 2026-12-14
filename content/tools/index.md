@@ -451,9 +451,8 @@ Check out [this](#subs) to see what I pay for
 - [Obsidian](https://obsidian.md) (`.md` based editor)
   - look at my [.obsidian](https://github.com/hdadhich01/.obsidian) (similar to dotfiles)
 - [Buffer](https://samirpatil2000.github.io/products/buffer/) (clipboard manager)
-- [WARP](https://1.1.1.1) (privacy for public wifi)
+- [WARP](https://1.1.1.1) (privacy for cafe wifi)
 - [Anarlog](https://github.com/fastrepl/anarlog) (meeting notes; [Granola](https://granola.ai) alt)
-- [Scira](https://scira.ai) (deep web search agent)
 
 ## Dev
 
@@ -463,7 +462,6 @@ Check out [this](#subs) to see what I pay for
 - [OrbStack](https://orbstack.dev) (quick VMs/docker)
 - [Zed](https://zed.dev) (plain IDE; granular edits ig)
 - [Tower](https://www.git-tower.com) (git history GUI; looks cool let me larp)
-- [WakaTime](https://wakatime.com) (time tracking; [me](https://wakatime.com/hdadhich01))
 
 ## Lifestyle
 
@@ -482,7 +480,7 @@ Check out [this](#subs) to see what I pay for
   - [SpotAngels](https://www.spotangels.com) (street parking finder)
   - [SpotHero](https://spothero.com) (big city cheap parking)
   - [Empower](https://apps.apple.com/us/app/empower-your-ride-your-way/id1454849875) (cheap uber/lyft)
-  - [seats.aero](https://seats.aero) (cheap flights; use MCP)
+  - [seats.aero](https://seats.aero) (flights w/ points; use MCP)
 
 ## Miscellaneous
 
@@ -492,7 +490,6 @@ unnecessary; \*super worth imo
 - \*[Hand Mirror](https://handmirror.app) (webcam peek)
 - \*[CleanShot X](https://cleanshot.com) (screenshot tool)
 - \*[Emoogle](https://www.emoogle.org) (emoji picker)
-- [Keka](https://www.keka.io) (archive/compression)
 - [Numi](https://numi.app) (NLP calculator)
 - [ColorSlurp](https://colorslurp.com) (color picker)
 - [Phoenix Slides](https://blyt.net/phxslides/) (SD card viewer)
@@ -510,7 +507,6 @@ Recurring:
 - [Apple Music](https://music.apple.com) ($7/m; use .edu)
 - [Amazon Prime](https://www.amazon.com/amazonprime) ($8/m; use .edu)
 - [Origin](https://useorigin.com) ($1/y; use limited promo & insta-cancel)
-- [Scira Pro](https://scira.ai) ($5/m; use `SCIRASTUD`)
 - [Claude Pro/Max](https://claude.ai) ($20-100/m)
 - [x.com](https://x.com) ($8/m)
 
